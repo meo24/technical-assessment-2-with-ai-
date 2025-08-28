@@ -1,0 +1,138 @@
+/*.weatherContainer{
+    height:300px;
+    width:100%;
+    background-color: white;
+    border-color: black;
+    display:grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+    z-index: 10;
+}
+
+.item-a{
+    grid-area: date;
+}
+
+.item-b{
+    grid-area: icon;
+}
+
+.item-c{
+    grid-area: temperature;
+}
+
+.conatiner{
+    display:grid;
+    grid-template-columns: 50px 50px 50px 50px 50px 50px 50px;
+    grid-template-rows: auto;
+    grid-template-areas: 
+    "date date date date date date date "
+    "icon icon icon icon icon icon icon "
+    "temperature temperature temperature temperature temperature temperature temperature "
+    ;
+    color: black;
+}
+*/
+
+/*
+.container {
+  display: grid;
+  grid-template-columns: 10rem 10rem 10rem 10rem 10rem 10rem 10rem;
+  grid-gap: 1rem;
+  grid-auto-flow: row;
+  width:80%;
+  gap:1rem;
+  margin:10%;
+  justify-content: space-evenly;
+  background-color: #efefef;
+}
+
+.item{
+    background-color: white;
+    border-radius: 10px;
+    border-style: solid;
+    border-color: black;
+    text-align: center;
+    box-shadow: 8px 8px darkgray;
+}
+*/
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr); /* 7 equal columns */
+  gap: 1rem; /* space between items */
+  padding: 1rem;
+}
+
+.item {
+  background: #f9f9f9;
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.item img {
+  width: 64px;
+  height: 64px;
+}
+
+.item div {
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+}
+
+.item div:first-child {
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+/*
+.toggle {
+  cursor: pointer;
+  margin-left: 34px;
+  margin-bottom: 50px;
+  background-color: transparent;
+  height: 30px;
+  width: 30px;
+  display: flex;
+  align-items: start; 
+  justify-content: center;
+}
+*/
+
+.toggle-btn{
+  background-color: rgba(255, 255, 255, 0.562);
+  border: 1px solid white;
+  border-radius: 99px;
+  width: 50px;
+  height:28px;
+  transition: background-color 0.1s ease, border-color 0.2s ease;
+  cursor: pointer;
+  box-shadow:1px 1px 10px black;
+  position: relative;
+}
+
+.toggle-btn .thumb{
+  height:20px;
+  width:20px;
+  background-color: white;
+  border-radius: 99px;
+  transform: translateX(0);
+  transition: left 0.15s ease;
+  position:absolute;
+  left:3px;
+  top:50%;
+  transform: translateY(-50%);
+}
+
+.toggle-btn.toggled{
+  background-color: green;
+}
+
+.toggled-btn:hover{
+  border-color: darkgray;
+}
+
+.toggle-btn.toggled .thumb{
+  left:calc(50px - 25px);
+}

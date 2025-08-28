@@ -1,0 +1,74 @@
+/* IMPORTANT: make sure there's a dot here */
+.search-result {
+  padding: 10px 20px;
+  position: relative;            /* helps positioning */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* If any ancestor has overflow:hidden, consider removing it or set this to visible */
+  overflow: visible;
+}
+
+.search-result:hover { background-color: #efefef; }
+
+.menu-container {
+  position: relative;
+  display: inline-flex;           
+  align-items: center;
+  /* No bottom padding/margins that create a gap */
+}
+
+.menu-icon {
+  display: block;                
+  padding: 6px;               
+  cursor: pointer;
+  font-size: 40px;
+}
+
+/* Dropdown */
+/*find a way to get the menu to sit to the left of the icon.*/
+.menu {
+  position: relative; /*change do that instead of the menu shifiting the three dots, but instead the menu will sit on the left*/
+  top: calc(100% - 2px);   /*  overlaps slightly with icon */
+  left: 0;                 /*  anchor to the left */
+  right: auto;             /* reset right so it doesn’t conflict */
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  min-width: 150px;
+  z-index: 1000;
+  display: none;
+}
+
+
+/* Invisible “hover bridge” so moving down never leaves hover */
+.menu::before {
+  content: "";
+  position: absolute;
+  top: -10px;                     /* sits above the menu */
+  left: 0;
+  right: 0;
+  height: 10px;                   /* bridge height */
+}
+
+/* Items */
+.menu li {
+  padding: 8px 16px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.menu li:hover { background: #efefef; }
+
+/* Keep menu open when hovering container, icon, or the menu itself */
+.menu-container:hover .menu,
+.menu:hover,
+.menu-icon:hover + .menu {
+  display: block;
+}
+
+/* Optional: if any ancestor clips the menu, ensure visibility */
+.menu-container, .menu { overflow: visible; }

@@ -1,0 +1,42 @@
+.faves-menu {
+  position: relative;
+  display: inline-block;
+}
+
+.star-icon {
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: gold;
+}
+
+.faves-dropdown {
+  position: absolute;
+  top: 36px;
+  left: 0;
+  min-width: 180px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  padding: 6px 0;
+  margin: 0;
+  list-style: none;
+  z-index: 10;
+}
+
+.faves-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.faves-item:hover {
+  background: #f0f0f0;
+}
+
+.empty {
+  padding: 8px 12px;
+  color: gray;
+  font-style: italic;
+}
